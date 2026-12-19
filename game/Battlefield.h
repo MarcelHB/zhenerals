@@ -30,9 +30,21 @@ class Battlefield {
     };
 
     struct RoadNode {
+      enum class ElementType : uint8_t {
+          STRAIGHT = 0
+        , BROAD_CURVE
+        , Y_JUNCTION
+        , T_JUNCTION
+        , TIGHT_CURVE
+        , JOINT
+        , K_JUNCTION
+        , CROSS
+      };
+
       uint32_t roadSystem = 0;
       glm::vec3 location;
       std::string type;
+      ElementType elementType = ElementType::STRAIGHT;
       BitField<Objects::Instance::InstanceFlag> flags;
 
       std::list<std::reference_wrapper<RoadNode>> links;

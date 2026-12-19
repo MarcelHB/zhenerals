@@ -62,7 +62,7 @@ void RoadResolution::resolveRoadSystem(
     } else if (otherNode.discovery < node.discovery) {
       auto& roadElement = elements.emplace_back();
       roadElement.roadType = node.type;
-      roadElement.type = RoadElementType::STRAIGHT;
+      roadElement.type = node.elementType;
 
       // place center half-way between node locations
       auto thisLocation = node.location;

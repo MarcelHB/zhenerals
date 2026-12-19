@@ -17,19 +17,8 @@ class RoadResolution {
         std::pair<const glm::vec2, const glm::vec2>
       >;
 
-    enum class RoadElementType : uint8_t {
-        STRAIGHT = 0
-      , BROAD_CURVE
-      , Y_JUNCTION
-      , T_JUNCTION
-      , TIGHT_CURVE
-      , JOINT
-      , K_JUNCTION
-      , CROSS
-    };
-
     struct RoadElement {
-      RoadElementType type;
+      Battlefield::RoadNode::ElementType type;
       glm::vec3 location;
       // the INI ref
       std::string roadType;

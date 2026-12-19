@@ -132,7 +132,7 @@ bool PatchRenderer::prepareRoads() {
     auto extent = textureLookup->second->getExtent();
     auto cut =
       RoadResolution::TEXTURE_CUTS[
-        static_cast<std::underlying_type_t<RoadResolution::RoadElementType>>(element.type)
+        static_cast<std::underlying_type_t<Battlefield::RoadNode::ElementType>>(element.type)
       ];
     auto stretchCorrection = RoadResolution::T_SIZE / extent.width;
 
