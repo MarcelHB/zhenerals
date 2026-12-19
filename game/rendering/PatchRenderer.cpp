@@ -355,8 +355,8 @@ void PatchRenderer::renderRoads(Vugl::CommandBuffer& commandBuffer, uint32_t fra
       plane.height = glm::vec3 {0.0f, 0.0f, 1.0f};
 
       plane.position = glm::vec3 {worldMatrix * glm::vec4 {plane.position, 1.0f}};
-      plane.width = glm::vec3 {worldMatrix * glm::vec4 {plane.width, 1.0f}};
-      plane.height = glm::vec3 {worldMatrix * glm::vec4 {plane.height, 1.0f}};
+      plane.width = glm::vec3 {worldMatrix * glm::vec4 {plane.width, 0.0f}};
+      plane.height = glm::vec3 {worldMatrix * glm::vec4 {plane.height, 0.0f}};
 
       road.draw = frustum.isPatchPlaneInside(plane);
     }
