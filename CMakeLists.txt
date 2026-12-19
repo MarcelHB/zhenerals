@@ -74,10 +74,10 @@ IF (USE_TRACY)
   FETCHCONTENT_DECLARE(
     tracy
     GIT_REPOSITORY https://github.com/wolfpld/tracy.git
-    GIT_TAG        30997d5ca6bb632cc10807a1da8a6d3de0aeeb3c
+    GIT_TAG        460c346d4ffae20469ce628e102ba13aace947e7
     GIT_SHALLOW TRUE
     GIT_PROGRESS TRUE
-  ) # 0.14.1
+  ) # 0.15.1
   FETCHCONTENT_MAKEAVAILABLE(tracy)
 
   ADD_DEFINITIONS("-DUSE_TRACY -DTRACY_ENABLE")
