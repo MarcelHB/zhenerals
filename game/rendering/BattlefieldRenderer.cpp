@@ -74,7 +74,7 @@ bool BattlefieldRenderer::init(Vugl::RenderPass& renderPass) {
 
   auto vp = vuglContext.getViewport();
   battlefield.setPerspectiveProjection(
-      10.0f
+      1.0f
     , 10000.0f
     , 60.0f
     , vp.width * 1.0f
