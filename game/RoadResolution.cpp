@@ -120,6 +120,7 @@ void RoadResolution::resolveRoadSystem(
     roadElement.uStretch = (130.0f / T_SIZE) * ROAD_STRETCH;
     roadElement.stretch = 130.0f / ROAD_STRETCH;
     roadElement.floorRotation = node.jointRotation;
+    roadElement.zIndexOffset = 1;
   }
 }
 

@@ -137,7 +137,13 @@ bool PatchRenderer::prepareRoads() {
 
     auto& gfxElement = roadData.emplace_back();
     gfxElement.textureKey = hash;
-    gfxElement.zIndex = typeLookup->second.zIndex;
+    gfxElement.zIndex = typeLookup->second.zIndex + element.zIndexOffset;
+
+    // TODO not perfectly fitting yet but half way
+    float widthFactor =
+      element.type == Battlefield::RoadNode::ElementType::STRAIGHT
+        ? typeLookup->second.widthInTexture
+        : 1.0f;
 
     gfxElement.mvp =
       glm::translate(glm::mat4 {1.0f}, element.location)
@@ -147,7 +153,7 @@ bool PatchRenderer::prepareRoads() {
           , glm::vec3 {
                 element.stretch
               , 1
-              , typeLookup->second.width * typeLookup->second.widthInTexture
+              , typeLookup->second.width * widthFactor
             }
           );
     gfxElement.mvp = battlefield.getMap()->getWorldOffsetMatrix() * gfxElement.mvp;

@@ -22,6 +22,8 @@ class RoadResolution {
       glm::vec3 location;
       // the INI ref
       std::string roadType;
+      // helper against z-fighting until there is a seamless positioning
+      uint8_t zIndexOffset = 0;
 
       float floorRotation = 0.0f;
       glm::vec3 slopeRotationAxis;
