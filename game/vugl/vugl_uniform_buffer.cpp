@@ -11,6 +11,7 @@ UniformBuffer::UniformBuffer (UniformBuffer && other)
   , buffers{std::move(other.buffers)}
   , bufferAllocations{std::move(other.bufferAllocations)}
   , numDescriptors{other.numDescriptors}
+  , numVariableDescriptors{other.numVariableDescriptors}
   , strideSize{other.strideSize}
 {}
 
@@ -26,6 +27,7 @@ UniformBuffer::UniformBuffer (
   , buffers{numBuffers, VK_NULL_HANDLE}
   , bufferAllocations{numBuffers, VK_NULL_HANDLE}
   , numDescriptors{numDescriptors}
+  , numVariableDescriptors{}
   , strideSize{dataSize}
 {
   if (dataSize % alignment > 0) {
