@@ -17,10 +17,7 @@ RenderPassSetup::RenderPassSetup (
   , vkSubpassDependency{}
   , vkRenderPassCreateInfo{}
 {
-  vkAttachmentDescriptions.resize(
-      VK_SAMPLE_COUNT_1_BIT == vkSamplingFlag ? 2 : 3
-    , {VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER}
-  );
+  vkAttachmentDescriptions.resize(VK_SAMPLE_COUNT_1_BIT == vkSamplingFlag ? 2 : 3, {});
 
   auto& vkColorAttachment = vkAttachmentDescriptions.at(0);
   vkColorAttachment.format = vkSurfaceFormat.format;
