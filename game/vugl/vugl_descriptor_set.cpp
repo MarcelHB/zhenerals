@@ -303,7 +303,7 @@ void DescriptorSet::updateDevice () {
       } else if (std::get<0>(binding) == DescriptorType::SAMPLER) {
         auto& sampler = assignedSamplers[std::get<1>(binding)].get();
 
-        auto& vkImageInfo = samplerDescriptors[iCombSamplers];
+        auto& vkImageInfo = samplerDescriptors[iSamplers];
         vkImageInfo.sampler = sampler.getVkSampler();
 
         vkDescriptor.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
