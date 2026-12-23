@@ -42,7 +42,9 @@ Sampler::Sampler (VkDevice vkDevice)
 }
 
 Sampler::Sampler (VkDevice vkDevice, const VkSamplerCreateInfo& createInfo)
-  : Sampler(vkDevice)
+  : vkDevice{vkDevice}
+  , vkLastResult{VK_SUCCESS}
+  , vkSampler{VK_NULL_HANDLE}
 {
   createSampler(createInfo);
 }

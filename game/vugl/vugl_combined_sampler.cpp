@@ -27,7 +27,6 @@ CombinedSampler::CombinedSampler (VkDevice vkDevice, std::shared_ptr<Vugl::Textu
 CombinedSampler::CombinedSampler (VkDevice vkDevice, const VkSamplerCreateInfo& createInfo, ResourceAllocator& allocator)
   : Sampler(vkDevice, createInfo)
 {
-  createSampler(createInfo);
   this->texture = std::make_shared<Vugl::Texture>(vkDevice, allocator);
 }
 
@@ -35,7 +34,6 @@ CombinedSampler::CombinedSampler (VkDevice vkDevice, const VkSamplerCreateInfo& 
   : Sampler(vkDevice, createInfo)
   , texture{texture}
 {
-  createSampler(createInfo);
 }
 
 void CombinedSampler::deleteGPUData () {
