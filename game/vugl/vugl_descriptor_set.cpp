@@ -25,6 +25,8 @@ DescriptorSet::DescriptorSet (
   , assignedTextures{}
   , assignedUniformBuffers{}
   , bindings{}
+  , textureGrouping{}
+  , minTexturePoolCapacity(0)
 {
   vkLastResult = VK_SUCCESS;
 }
@@ -44,6 +46,8 @@ DescriptorSet::DescriptorSet (DescriptorSet && other)
   , assignedTextures{std::move(other.assignedTextures)}
   , assignedUniformBuffers{std::move(other.assignedUniformBuffers)}
   , bindings{std::move(other.bindings)}
+  , textureGrouping{std::move(other.textureGrouping)}
+  , minTexturePoolCapacity(other.minTexturePoolCapacity)
 {
   other.vkDescriptorPool = VK_NULL_HANDLE;
 }

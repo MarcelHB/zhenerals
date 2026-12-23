@@ -50,7 +50,7 @@ class DescriptorSet : public BindableResource {
     std::vector<BindingInfo> bindings;
     std::unordered_map<uint32_t, std::vector<std::reference_wrapper<const Texture>>> textureGrouping;
 
-    uint32_t minTexturePoolCapacity = 0;
+    uint32_t minTexturePoolCapacity;
   public:
     DescriptorSet (const DescriptorSet&) = delete;
     DescriptorSet& operator= (const DescriptorSet&) = delete;
