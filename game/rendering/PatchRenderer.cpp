@@ -12,7 +12,6 @@ namespace ZH {
 
 constexpr float ROAD_HEIGHT_OFFSET = 0.9f;
 constexpr float SCORCH_HEIGHT_OFFSET = 1.0f;
-constexpr float ROAD_STRETCH = 3.0f;
 
 PatchRenderer::PatchRenderer(
     Vugl::Context& vuglContext
@@ -146,7 +145,7 @@ bool PatchRenderer::prepareRoads() {
          * glm::scale(
             glm::mat4 {1.0f}
           , glm::vec3 {
-                element.stretch * RoadResolution::T_SIZE
+                element.stretch
               , 1
               , typeLookup->second.width * typeLookup->second.widthInTexture
             }
@@ -165,7 +164,7 @@ bool PatchRenderer::prepareRoads() {
         * glm::scale(
             glm::mat4 {1.0f}
           , glm::vec3 {
-              cut.second[0] * element.stretch * ROAD_STRETCH * stretchCorrection
+              cut.second[0] * element.uStretch * stretchCorrection
             , cut.second[1]
             , 0.0f
           }

@@ -9,6 +9,8 @@
 
 namespace ZH {
 
+constexpr float ANGLE_TOLERANCE = 10.0f;
+
 uint64_t Battlefield::ScorchData::nextID = 0;
 
 Battlefield::ScorchData::ScorchData() : id(nextID++) {}
@@ -188,11 +190,85 @@ void Battlefield::loadRoads(MapBuilder& mapBuilder) {
     node2Ref->get().links.emplace_back(node1Ref->get());
   }
 
+  auto sortNeighbours =
+    [](
+        const RoadNode& center
+      , const std::list<std::reference_wrapper<RoadNode>>& neighbours
+    ) {
+      std::vector<glm::vec2> sortedNeighbours;
+      sortedNeighbours.reserve(neighbours.size());
+
+      for (auto it = neighbours.cbegin(); it != neighbours.cend(); ++it) {
+        sortedNeighbours.emplace_back(
+            it->get().location.x - center.location.x
+          , it->get().location.z - center.location.z
+        );
+      }
+
+      std::sort(
+          sortedNeighbours.begin()
+        , sortedNeighbours.end()
+        , [](const glm::vec2& a, const glm::vec2& b) {
+            return glm::atan(a.y, a.x) < glm::atan(b.y, b.x);
+        });
+
+      return sortedNeighbours;
+    };
+
   uint32_t i = 1;
   for (auto& roadNode : roads) {
     if (roadNode.roadSystem == 0) {
       floodRoad(roadNode, i++);
     }
+
+    // crossing
+    if (roadNode.links.size() == 4) {
+      auto sortedNeighbours = sortNeighbours(roadNode, roadNode.links);
+
+      auto inTolerance = [&](size_t a, size_t b) -> bool {
+        auto degA = static_cast<int32_t>(glm::degrees(glm::atan(sortedNeighbours[a].y, sortedNeighbours[a].x)));
+        auto degB = static_cast<int32_t>(glm::degrees(glm::atan(sortedNeighbours[b].y, sortedNeighbours[b].x)));
+        return glm::abs((degA - degB) % 180) - 90 < ANGLE_TOLERANCE;
+      };
+
+      if (inTolerance(0, 1) && inTolerance(1, 2)
+          && inTolerance(2, 3) && inTolerance(3, 0)
+      ) {
+        roadNode.elementType = RoadNode::ElementType::CROSS;
+
+        float a1 = glm::acos(glm::dot(glm::normalize(sortedNeighbours[0]), glm::vec2 { 1.0f,  0.0f}));
+        float a2 = glm::acos(glm::dot(glm::normalize(sortedNeighbours[1]), glm::vec2 { 0.0f,  1.0f}));
+        float a3 = glm::acos(glm::dot(glm::normalize(sortedNeighbours[2]), glm::vec2 {-1.0f,  0.0f}));
+        float a4 = glm::acos(glm::dot(glm::normalize(sortedNeighbours[3]), glm::vec2 { 0.0f, -1.0f}));
+
+        roadNode.jointRotation = (a1 + a2 + a3 + a4) / 4.0f;
+      }
+    } else if (roadNode.links.size() == 3) {
+      auto sortedNeighbours = sortNeighbours(roadNode, roadNode.links);
+
+      float angle01 =
+        glm::degrees(glm::acos(glm::dot(glm::normalize(sortedNeighbours[0]), glm::normalize(sortedNeighbours[1]))));
+      float angle02 =
+        glm::degrees(glm::acos(glm::dot(glm::normalize(sortedNeighbours[0]), glm::normalize(sortedNeighbours[2]))));
+
+      // T junction
+      if (
+          // TODO: 1, 2 on the same point
+        (glm::abs(angle01) - 90.0f) < ANGLE_TOLERANCE && (glm::abs(angle02) - 90.0f) < ANGLE_TOLERANCE
+        ||  (glm::abs(angle01) - 90.0f) < ANGLE_TOLERANCE && (glm::abs(angle02) - 180.0f) < ANGLE_TOLERANCE
+        ||  (glm::abs(angle01) - 180.0f) < ANGLE_TOLERANCE && (glm::abs(angle02) - 90.0f) < ANGLE_TOLERANCE
+      ) {
+        roadNode.elementType = RoadNode::ElementType::T_JUNCTION;
+      // Y junction
+      } else if (
+        // TODO: 1, 2 on the same point
+        (glm::abs(angle01) - 120.0f) < ANGLE_TOLERANCE && (glm::abs(angle02) - 120.0f) < ANGLE_TOLERANCE
+      ) {
+        roadNode.elementType = RoadNode::ElementType::Y_JUNCTION;
+      }
+      // TODO: K junction
+    }
+    // curves to be determined later
   }
 }
 

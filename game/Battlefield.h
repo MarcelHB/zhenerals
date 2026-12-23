@@ -45,6 +45,7 @@ class Battlefield {
       glm::vec3 location;
       std::string type;
       ElementType elementType = ElementType::STRAIGHT;
+      float jointRotation = 0.0f;
       BitField<Objects::Instance::InstanceFlag> flags;
 
       std::list<std::reference_wrapper<RoadNode>> links;

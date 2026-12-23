@@ -27,8 +27,10 @@ class RoadResolution {
       glm::vec3 slopeRotationAxis;
       float slopeRotation = 0.0f;
 
-      // for straight street in length direction, 1.0f = full texture length
+      // for straight street in length direction
       float stretch = 1.0f;
+      // 1.0f = full texture length on U axis
+      float uStretch = 1.0f;
       // where to start UV-wise in length direction
       float offset = 0.0f;
 
@@ -37,6 +39,7 @@ class RoadResolution {
     };
 
     static constexpr float T_SIZE = 512.0f;
+    static constexpr float ROAD_STRETCH = 3.85f; // Mapping between textures and world coordinates?
     static const TextureCutsT TEXTURE_CUTS;
 
     RoadResolution(const Battlefield&);

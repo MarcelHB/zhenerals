@@ -62,7 +62,18 @@ void RoadResolution::resolveRoadSystem(
     } else if (otherNode.discovery < node.discovery) {
       auto& roadElement = elements.emplace_back();
       roadElement.roadType = node.type;
-      roadElement.type = node.elementType;
+      roadElement.type = Battlefield::RoadNode::ElementType::STRAIGHT;
+
+      float destDistOffset = 0.0f;
+      float srcDistOffset = 0.0f;
+
+      // crossings (130x130)
+      if (otherNode.elementType == Battlefield::RoadNode::ElementType::CROSS) {
+        destDistOffset = -65.0f;
+      }
+      if (node.elementType == Battlefield::RoadNode::ElementType::CROSS) {
+        srcDistOffset = 65.0f;
+      }
 
       // place center half-way between node locations
       auto thisLocation = node.location;
@@ -72,9 +83,15 @@ void RoadResolution::resolveRoadSystem(
 
       auto distVec = otherLocation - thisLocation;
       auto normDistVec = glm::normalize(distVec);
+
+      thisLocation += normDistVec * (srcDistOffset / ROAD_STRETCH);
+      otherLocation += normDistVec * (destDistOffset / ROAD_STRETCH);
+
+      distVec = otherLocation - thisLocation;
       auto dist = glm::length(distVec);
-      roadElement.location = otherLocation - normDistVec * (dist / 2.0f);
-      roadElement.stretch = dist / T_SIZE;
+      roadElement.location = thisLocation + (otherLocation - thisLocation) / 2.0f;
+      roadElement.stretch = dist;
+      roadElement.uStretch = (dist / T_SIZE) * ROAD_STRETCH;
 
       auto dotX = glm::dot(normDistVec, glm::vec3 {1.0f, 0.0f, 0.0f});
       auto dotZ = glm::dot(normDistVec, glm::vec3 {0.0f, 0.0f, 1.0f});
@@ -89,6 +106,20 @@ void RoadResolution::resolveRoadSystem(
           glm::dot(normDistVec, glm::vec3 {1.0f, 0.0f, 0.0f})
         );
     }
+  }
+
+  // Joint textures
+  if (node.elementType == Battlefield::RoadNode::ElementType::CROSS) {
+    auto thisLocation = node.location;
+    thisLocation.y = battlefield.getWorldHeight(thisLocation);
+
+    auto& roadElement = elements.emplace_back();
+    roadElement.roadType = node.type;
+    roadElement.type = node.elementType;
+    roadElement.location = thisLocation;
+    roadElement.uStretch = (130.0f / T_SIZE) * ROAD_STRETCH;
+    roadElement.stretch = 130.0f / ROAD_STRETCH;
+    roadElement.floorRotation = node.jointRotation;
   }
 }
 
