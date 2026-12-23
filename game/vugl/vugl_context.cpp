@@ -60,7 +60,7 @@ Context::Context (
 {
   VkApplicationInfo vkApplicationInfo = {};
   vkApplicationInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
-  vkApplicationInfo.apiVersion = VK_MAKE_VERSION(1, 1, 0);
+  vkApplicationInfo.apiVersion = VK_MAKE_VERSION(1, 2, 0);
 
   VkInstanceCreateInfo vkInstanceCreateInfo = {};
   vkInstanceCreateInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
