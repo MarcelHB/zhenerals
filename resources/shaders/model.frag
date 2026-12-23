@@ -26,4 +26,9 @@ void main() {
   outColor = texture(sampler2D(textures[nonuniformEXT(textureIdx % NUM_ALLOWED_TEXTURES)], textureSampler), uv) * brightness;
   // to fix some textures that are technically transparent, but should not be
   outColor.a += scene.alphaModifier;
+
+  // should preserve some stuff (light cones) while handling trees with transparent crossing meshes
+  if (outColor.a < 0.1) {
+    discard;
+  }
 }
