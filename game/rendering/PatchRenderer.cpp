@@ -156,7 +156,10 @@ bool PatchRenderer::prepareRoads() {
               , typeLookup->second.width * widthFactor
             }
           );
-    gfxElement.mvp = battlefield.getMap()->getWorldOffsetMatrix() * gfxElement.mvp;
+    gfxElement.mvp =
+        battlefield.getMap()->getWorldOffsetMatrix()
+        * element.slopeRotation
+        * gfxElement.mvp;
 
     gfxElement.uv =
       glm::translate(

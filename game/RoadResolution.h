@@ -26,8 +26,7 @@ class RoadResolution {
       uint8_t zIndexOffset = 0;
 
       float floorRotation = 0.0f;
-      glm::vec3 slopeRotationAxis;
-      float slopeRotation = 0.0f;
+      glm::mat4 slopeRotation {1.0f};
 
       // for straight street in length direction
       float stretch = 1.0f;

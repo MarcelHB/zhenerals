@@ -2,6 +2,8 @@
 
 #include <cmath>
 
+#include <glm/gtc/matrix_transform.hpp>
+
 #include "RoadResolution.h"
 
 namespace ZH {
@@ -105,6 +107,22 @@ void RoadResolution::resolveRoadSystem(
         -std::acos(
           glm::dot(normDistVec, glm::vec3 {1.0f, 0.0f, 0.0f})
         );
+
+      if (node.elementType == Battlefield::RoadNode::ElementType::STRAIGHT) {
+        if (thisLocation.y != otherLocation.y) {
+          auto midSlope = (thisLocation + otherLocation) / 2.0f;
+
+          auto toMidSlope = glm::translate(glm::mat4 {1.0f}, -midSlope);
+          auto back = glm::translate(glm::mat4 {1.0f}, midSlope);
+
+          auto axis = glm::cross(normDistVec, glm::vec3 {0.0f, 1.0f, 0.0f});
+          float angle =
+            std::atan2(normDistVec.y, std::sqrt(normDistVec.x * normDistVec.x + normDistVec.z * normDistVec.z));
+          auto rotation = glm::rotate(glm::mat4 {1.0f}, angle, axis);
+
+          roadElement.slopeRotation = back * rotation * toMidSlope;
+        }
+      }
     }
   }
 
